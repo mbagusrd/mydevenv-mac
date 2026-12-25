@@ -157,6 +157,7 @@ http {
     }
 
 __SERVERS__
+    include aliases/*.conf;
 }
 TPL
 
@@ -210,7 +211,7 @@ for ver in "${PHP_VERSIONS[@]}"; do
 
 BLK
 )"
-    SERVERS="$SERVERS$block"
+    SERVERS="$SERVERS$block"$'\n'
 done
 
 printf '%s' "$SERVERS" > "$ROOT/tmp/servers.inc"

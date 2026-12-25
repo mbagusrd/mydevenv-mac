@@ -1,12 +1,12 @@
 # MyDevEnv-mac - Portable macOS Web Dev Stack
 
-Varian macOS dari [mydevenv-win](https://github.com/mbagusrd/mydevenv-win): stack development lokal portabel tanpa Docker. Menyediakan Nginx, multi-versi PHP (5.6, 7.4, 8.2, 8.3, 8.4), MariaDB, dan Composer dengan struktur & port yang sama dengan varian Windows.
+Varian macOS dari [mydevenv-win](https://github.com/mbagusrd/mydevenv-win): stack development lokal portabel tanpa Docker. Menyediakan Nginx, multi-versi PHP (5.6, 7.4, 8.2, 8.3, 8.4), MariaDB, dan Composer dengan menu dan alur kerja yang mengikuti varian Windows.
 
 ---
 
 ## Fitur Utama
 
-- **Struktur & port identik dengan varian Windows**: routing Nginx, pemetaan FastCGI, dan layout folder sama persis.
+- **Control panel**: jalankan `./run.sh` untuk start, stop, restart, pilihan PHP default, terminal, browser, instalasi, status, PATH, dan pengaturan alias domain.
 - **Multi-PHP FastCGI (php-fpm)**:
   - PHP 5.6 pada FastCGI port `9056` (web `8056`)
   - PHP 7.4 pada FastCGI port `9074` (web `8074`)
@@ -59,6 +59,12 @@ Password root MariaDB dibaca dari `.env` (`MARIADB_ROOT_PASSWORD`, default `root
 ---
 
 ## Penggunaan
+
+### Alias domain PHP
+
+Jalankan `./run.sh` dan pilih **[A] Manage PHP Domain Aliases** untuk menambah, mengubah, melihat, atau menghapus alias. Pilih versi PHP, lalu buka misalnya `http://php5.local:8080`. Alias dapat diakses dari komputer ini dan memakai web root yang sama dengan situs utama. Menu meminta izin administrator melalui `sudo` saat perlu mengubah `/etc/hosts`.
+
+PHP 5.2.9-1 tersedia di versi Windows. Versi Mac menawarkan PHP 5.6, 7.4, 8.2, 8.3, dan 8.4. Pengaturan akun MariaDB tetap tersedia di menu **[10]**.
 
 ### 1. Menjalankan service
 ```bash

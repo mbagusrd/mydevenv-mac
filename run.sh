@@ -3,6 +3,7 @@
 set -u
 source "$(cd "$(dirname "$0")" && pwd)/common.sh"
 load_env
+source "$ROOT/domain-aliases.sh"
 
 pause() { printf "\nTekan Enter untuk kembali ke menu..."; read -r; }
 
@@ -82,10 +83,11 @@ main_menu() {
     echo " [7] Install / Re-install Dependencies (install.sh)"
     echo " [8] Check Status Details"
     echo " [9] Manage User PATH (Add/Remove from shell profile)"
+    echo " [A] Manage PHP Domain Aliases (e.g. php5.local)"
     echo " [10] Manage MySQL/MariaDB Users & Passwords"
     echo " [0] Exit"
     echo "-------------------------------------------------------"
-    printf "Pilih menu [0-10]: "
+    printf "Pilih menu [0-10, A]: "
     read -r choice || exit 0
     case "$choice" in
         1) action_start ;;
@@ -97,6 +99,7 @@ main_menu() {
         7) action_install ;;
         8) action_status ;;
         9) submenu_path ;;
+        A|a) submenu_domain_alias ;;
         10) submenu_mariadb_users ;;
         0) exit 0 ;;
         *) echo "Pilihan tidak valid."; sleep 2; main_menu ;;

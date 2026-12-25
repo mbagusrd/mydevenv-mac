@@ -20,3 +20,6 @@
 .DS_Store
 .idea/
 .vscode/
+
+# Local PHP domain aliases
+/conf/nginx/aliases/
