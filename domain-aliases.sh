@@ -93,17 +93,47 @@ alias_apply() (
     return 1
 )
 
+alias_http_service() {
+    local label='local.mydevenv-mac.http' action="$1" destination
+    destination="/Library/LaunchDaemons/$label.plist"
+
+    case "$action" in
+        enable)
+            if sudo launchctl print "system/$label" >/dev/null; then
+                echo '[OK] Akses HTTP lokal sudah aktif.'
+                return 0
+            fi
+            sudo install -o root -g wheel -m 644 "$ROOT/conf/$label.plist" "$destination" || return 1
+            if ! sudo launchctl bootstrap system "$destination"; then
+                sudo rm -f -- "$destination"
+                echo '[ERROR] Port 80 gagal diaktifkan. Periksa apakah sedang dipakai.'
+                return 1
+            fi
+            echo '[OK] Akses HTTP lokal aktif. Contoh: http://php5.local'
+            ;;
+        disable)
+            if sudo launchctl print "system/$label" >/dev/null; then
+                sudo launchctl bootout "system/$label" || return 1
+            fi
+            sudo rm -f -- "$destination" || return 1
+            echo '[OK] Akses port 80 dinonaktifkan. Gunakan :8080.'
+            ;;
+    esac
+}
+
 submenu_domain_alias() {
     local choice domain index ver file
     while true; do
         clear
-        echo 'Manage PHP Domain Aliases (Port 8080)'
+        echo 'Manage PHP Domain Aliases'
         echo
         echo ' [1] Tambah / Update Domain Alias'
         echo ' [2] Hapus Domain Alias'
         echo ' [3] Lihat Daftar Domain Alias'
+        echo ' [4] Aktifkan akses HTTP tanpa :8080 (sudo)'
+        echo ' [5] Nonaktifkan akses HTTP tanpa :8080 (sudo)'
         echo ' [0] Kembali ke Menu Utama'
-        printf 'Pilih menu [0-3]: '
+        printf 'Pilih menu [0-5]: '
         read -r choice || exit 0
         case "$choice" in
             0) main_menu; return ;;
@@ -132,6 +162,8 @@ submenu_domain_alias() {
                     found=1
                 done
                 [ "$found" = 1 ] || echo 'Belum ada domain alias.' ;;
+            4) alias_http_service enable ;;
+            5) alias_http_service disable ;;
             *) echo 'Pilihan tidak valid.' ;;
         esac
         pause || exit 0

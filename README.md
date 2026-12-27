@@ -64,6 +64,8 @@ Password root MariaDB dibaca dari `.env` (`MARIADB_ROOT_PASSWORD`, default `root
 
 Jalankan `./run.sh` dan pilih **[A] Manage PHP Domain Aliases** untuk menambah, mengubah, melihat, atau menghapus alias. Pilih versi PHP, lalu buka misalnya `http://php5.local:8080`. Alias dapat diakses dari komputer ini dan memakai web root yang sama dengan situs utama. Menu meminta izin administrator melalui `sudo` saat perlu mengubah `/etc/hosts`.
 
+Untuk membuka `http://php5.local` tanpa `:8080`, pilih **[A] → [4] Aktifkan akses HTTP tanpa :8080** dan masukkan password administrator di Terminal. macOS akan meneruskan HTTP dari `127.0.0.1:80` ke Nginx pada port `8080`. Aturan ini berlaku juga untuk alias yang sudah ada dan bertahan setelah reboot. Jalankan Nginx seperti biasa. Pilih **[A] → [5]** untuk melepas penerusan dan membebaskan port 80.
+
 PHP 5.2.9-1 tersedia di versi Windows. Versi Mac menawarkan PHP 5.6, 7.4, 8.2, 8.3, dan 8.4. Pengaturan akun MariaDB tetap tersedia di menu **[10]**.
 
 ### 1. Menjalankan service
